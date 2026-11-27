@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Count War — Free Number Gate Army Runner</title>
+  <meta name="description" content="Count War is a free one-finger army runner. Steer your squad through +N, x2 and /2 number gates, dodge the rockfalls, then throw everything you counted into the horde waiting at the far end of the bridge. 24 levels, no download." />
+  <meta name="keywords" content="count war, number gate game, army runner, math gate game, grow your squad, bridge defense, free browser game, html5 game, pipygames" />
+  <meta name="theme-color" content="#1B4E7A" />
+  <meta name="author" content="Pipy Games" />
+
+  <!-- Open Graph / 社媒分享预览（图片由 tools/gen_art.py 合成，画面内不含文字水印） -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="pipygames.com" />
+  <meta property="og:title" content="Count War — Free Number Gate Army Runner" />
+  <meta property="og:description" content="Do the maths at every gate, then break the horde on the bridge. One finger, 24 levels." />
+  <meta property="og:image" content="assets/images/thumbnail.png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta property="og:url" content="https://pipygames.com" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Count War — Free Number Gate Army Runner" />
+  <meta name="twitter:description" content="Every gate is a choice. Blue adds recruits, red costs soldiers." />
+  <meta name="twitter:image" content="assets/images/thumbnail.png" />
+
+  <link rel="icon" href="assets/images/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/images/emblem.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="src/sdk/sdk-styles.css" />
+</head>
+<body>
+  <!-- 世界画布：1920×1080 设计基准，一点透视 + 预渲染 2.5D 精灵（方案 A） -->
+  <canvas id="game-canvas"></canvas>
+
+  <!-- 所有 DOM 界面由 src/ui/ui.js 生成（开屏/菜单/HUD/结算/设置/分享） -->
+  <div id="ui"></div>
+
+  <!-- 竖屏拦截：本作固定横屏，禁止 9:16 -->
+  <div id="rotate-hint"><div class="rh-inner"><div class="rh-icon"></div><p id="rotate-text">Please rotate your device to landscape.</p></div></div>
+
+  <!-- 线上 SDK（pipygames.com 官方）：埋点 / 广告 / 域名校验 / 存档。
+       加载失败不影响游玩，src/core/sdk.js 会落到本地 GameSDK 或内置兜底。 -->
+  <script async src="https://pipygames.com/sdk/pipysdk.min.js"
+          onerror="window.__PIPY_SDK_FAILED__=true"></script>
+
+  <!-- 本地离线兜底 SDK（经典脚本，不依赖 CDN） -->
+  <script src="src/sdk/sdk.config.js"></script>
+  <script src="src/sdk/gamesdk.js"></script>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
